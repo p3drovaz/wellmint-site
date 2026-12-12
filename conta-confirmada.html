@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mail confirmado | Wellmint</title>
+<meta name="description" content="Confirmação do e-mail da sua conta Wellmint.">
+<meta property="og:title" content="E-mail confirmado | Wellmint">
+<meta property="og:description" content="Confirmação do e-mail da sua conta Wellmint.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wellmint.com.br/conta-confirmada.html">
+<meta property="og:image" content="https://wellmint.com.br/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F7F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="196x196">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>
+  (function () {
+    var h = new URLSearchParams(location.hash.slice(1));
+    window.__falhou = h.has('error') || h.has('error_code');
+    window.__vencido = h.get('error_code') === 'otp_expired';
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
+  <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="mailto:contato@wellmint.com.br">Contato</a></nav>
+</header>
+
+<main class="narrow">
+<article id="ok">
+  <span class="pill">Sua conta</span>
+  <h1>E-mail confirmado</h1>
+  <p class="upd">Tudo certo com a sua conta.</p>
+  <div class="box"><p>Volte para o app Wellmint e toque em <strong>Entrar</strong> com o seu e-mail e a sua senha.</p></div>
+  <p>Pode fechar esta página.</p>
+</article>
+<article id="erro" hidden>
+  <span class="pill">Sua conta</span>
+  <h1>Este link não vale mais</h1>
+  <p class="upd" id="erro-motivo">O link de confirmação não funcionou.</p>
+  <div class="box"><p>Abra o app Wellmint e toque em <strong>Entrar</strong>. Se o app pedir a confirmação de novo, toque em <strong>Criar conta</strong> com o mesmo e-mail para receber um link novo.</p></div>
+  <p>Se o problema continuar, escreva para <a href="mailto:contato@wellmint.com.br?subject=Confirma%C3%A7%C3%A3o%20de%20e-mail">contato@wellmint.com.br</a>.</p>
+</article>
+<script>
+  if (window.__falhou) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('erro').hidden = false;
+    if (window.__vencido) document.getElementById('erro-motivo').textContent = 'O link venceu ou já foi usado. Se você já confirmou antes, é só entrar no app.';
+  }
+</script>
+</main>
+<footer>
+  <div><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a></div>
+  <div>© 2026 Wellmint. Cabe no seu dia.</div>
+</footer>
+</div>
+</body>
+</html>
