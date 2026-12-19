@@ -25,7 +25,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Cabeçalho */
 .top{position:sticky;top:0;z-index:40;background:rgba(245,247,242,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.rolou{border-bottom-color:var(--line)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(var(--rolagem,0));transform-origin:0 50%;pointer-events:none}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:block;line-height:0;flex:none}
 .brand img{height:27px;width:auto}
@@ -258,48 +257,37 @@ dialog.pref::backdrop{background:rgba(16,32,26,.45)}
 .pref .acoes .btn{flex:1 1 auto;padding:12px 18px;font-size:15px}
 
 /* Movimento. Tudo aqui só vale com JavaScript ligado (classe "js" no html) e se a pessoa não pediu menos
-   movimento no aparelho. As classes "anima", "visto" e "acima" e as variáveis --p, --i e --rolagem são postas
-   por site.js. O layout usa transform; o movimento usa translate, scale e rotate, para um não desfazer o outro. */
-main{overflow-x:clip}
+   movimento no aparelho. As classes "anima", "visto" e "ja" e a variável --i são postas por site.js.
+   Pedido do Pedro (19/12/2026): discreto na descida e nada na subida. Por isso cada item entra uma vez só,
+   ao chegar à tela pela parte de baixo, e depois fica parado. Nada acompanha a rolagem. */
 @media(prefers-reduced-motion:no-preference){
-  /* Aparece ao entrar na tela e some ao sair, por cima ou por baixo */
-  .js .anima{opacity:0;translate:var(--dx,0) var(--dy,30px);scale:var(--s,1);transition:opacity .45s ease,translate .45s ease,scale .45s ease}
-  .js .anima.acima{--dy:-30px}
-  .js .anima.visto{opacity:1;translate:0 0;scale:1;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),scale .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
-  .js .anima.zoom{--s:.93;--dy:0px}
-  .js .anima.pula{--s:.6;--dy:0px}
-  .js .anima.pula.visto{transition-timing-function:ease,cubic-bezier(.3,1.5,.5,1),cubic-bezier(.3,1.5,.5,1)}
+  .js .anima{opacity:0;translate:0 16px}
+  .js .anima.visto{opacity:1;translate:0 0;transition:opacity .55s ease,translate .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*60ms)}
+  .js .anima.ja{transition:none}
 
-  /* A faixa do grifo é pintada da esquerda para a direita */
-  .js .anima-grifo::before{scale:0 1;transition:scale .35s ease}
-  .js .anima-grifo.visto::before{scale:1 1;transition:scale .7s cubic-bezier(.2,.7,.2,1) .3s}
-  .js .faixa h2 .anima-grifo,.js .final h2 .anima-grifo{color:#fff;transition:color .35s ease}
-  .js .faixa h2 .anima-grifo.visto,.js .final h2 .anima-grifo.visto{color:var(--ink);transition:color .4s ease .45s}
+  /* A faixa do grifo é pintada da esquerda para a direita, uma vez */
+  .js .anima-grifo::before{scale:0 1}
+  .js .anima-grifo.visto::before{scale:1 1;transition:scale .6s cubic-bezier(.2,.7,.2,1) .25s}
+  .js .anima-grifo.ja::before{transition:none}
+  .js .faixa h2 .anima-grifo,.js .final h2 .anima-grifo{color:#fff}
+  .js .faixa h2 .anima-grifo.visto,.js .final h2 .anima-grifo.visto{color:var(--ink);transition:color .35s ease .4s}
+  .js .faixa h2 .anima-grifo.ja,.js .final h2 .anima-grifo.ja{transition:none}
 
-  /* Movimento ligado à rolagem: --p vai de -1 (entrando por baixo) a 1 (saindo por cima) */
-  .js .palco .phone{animation:chega .9s cubic-bezier(.2,.7,.2,1) both}
-  .js .palco .p1{translate:0 calc(var(--p,0)*-46px);animation-delay:.15s}
-  .js .palco .p2{translate:calc(var(--p,0)*-18px) calc(var(--p,0)*26px);rotate:calc(var(--p,0)*-5deg);animation-delay:.3s}
-  .js .palco .p3{translate:calc(var(--p,0)*18px) calc(var(--p,0)*44px);rotate:calc(var(--p,0)*5deg);animation-delay:.4s}
-  .js .palco::before{rotate:calc(var(--p,0)*40deg);animation:respira 14s ease-in-out infinite alternate}
-  .js .palco::after{translate:calc(var(--p,0)*-30px) calc(var(--p,0)*-70px)}
-  .js .cena .a{translate:0 calc(var(--p,0)*-34px)}
-  .js .cena .b{translate:0 calc(var(--p,0)*34px)}
-  .js .pratos .prato{translate:calc(var(--p,0)*-70px) 0}
-  .js .minutos div:nth-child(1){translate:0 calc(var(--p,0)*-16px)}
-  .js .minutos div:nth-child(2){translate:0 calc(var(--p,0)*16px)}
-  .js .video video{scale:1.08;translate:0 calc(var(--p,0)*-3%)}
+  /* Os celulares da abertura chegam em sequência ao carregar */
+  .js .palco .phone{animation:chega .8s cubic-bezier(.2,.7,.2,1) both}
+  .js .palco .p1{animation-delay:.1s}
+  .js .palco .p2{animation-delay:.22s}
+  .js .palco .p3{animation-delay:.3s}
 
   /* Dúvidas abrem e fecham deslizando (onde o navegador permite) */
   @supports (interpolate-size:allow-keywords){
     .faq details{interpolate-size:allow-keywords}
-    .faq details::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+    .faq details::details-content{block-size:0;overflow:clip;transition:block-size .3s ease,content-visibility .3s allow-discrete}
     .faq details[open]::details-content{block-size:auto}
   }
 }
-@keyframes chega{from{opacity:0;scale:.9}}
-@keyframes respira{to{border-radius:54% 46% 52% 48%/46% 54% 44% 56%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.top::after{display:none}}
+@keyframes chega{from{opacity:0;scale:.94}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 @media(max-width:980px){
   .hero .wrap,.duo,.faixa,.cofre,.lado{grid-template-columns:1fr}

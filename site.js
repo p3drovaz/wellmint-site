@@ -264,7 +264,7 @@
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botaoMenu.setAttribute('aria-expanded', 'false'); } });
   }
 
-  /* ---------- Movimento: aparece e some ao rolar, grifo, contagem e movimento ligado à rolagem ---------- */
+  /* ---------- Movimento: entrada discreta ao descer a página, grifo e contagem ---------- */
   let calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let temIO = 'IntersectionObserver' in window;
   window.__wm = 1; // avisa o script do <head> de que este arquivo carregou
@@ -280,98 +280,79 @@
     $$('video[data-auto]').forEach(function (v) { tocar.observe(v); });
   }
 
-  // O que anima na página inicial. Cada linha: seletor e variação (classe extra em estilo.css).
+  // O que anima na página inicial. Pedido do Pedro (19/12/2026): discreto na descida e nada na subida.
+  // Cada item entra uma vez só, ao chegar à tela pela parte de baixo, e depois fica parado. O que entra pela
+  // parte de cima (rolando para cima, ou depois de um salto na página) aparece pronto, sem animação.
   // Os itens da abertura já saem do molde com a classe "anima", para não piscarem ao carregar.
-  const ANIMA = [
-    ['.fato, .video, .passo, .plano, .faq details, .cofre li', ''],
-    ['.texto > .pill, .texto > h2, .texto > .lead, .texto .checks li, .aviso', ''],
-    ['.sec-head > *, .inclui li', ''],
-    ['.faixa > div:first-child > *, .cofre > div > *', ''],
-    ['.final > .pill, .final > h2, .final > .lead, .final > .lista, .final > .note', ''],
-    ['.cena, .faixa, .cofre, .final, .pratos', 'zoom'],
-    ['.medalha, .minutos div', 'pula'],
-  ];
-  // Quem recebe --p (posição na tela, de -1 a 1) para o movimento ligado à rolagem.
-  const ROLA = '.palco, .cena, .pratos, .minutos, .videos';
+  const ANIMA = '.fato, .video, .passo, .plano, .faq details, .cofre li, .medalha, .minutos div, ' +
+    '.texto > .pill, .texto > h2, .texto > .lead, .texto .checks li, .aviso, .sec-head > *, .inclui li, ' +
+    '.faixa > div:first-child > *, .cofre > div > *, .cena, .pratos, ' +
+    '.final > .pill, .final > h2, .final > .lead, .final > .lista, .final > .note';
 
   if (!$('.hero') || calmo || !temIO) {
     // Outras páginas, movimento reduzido ou navegador antigo: tudo visível, sem animação.
-    $$('.anima, .anima-grifo').forEach(function (el) { el.classList.add('visto'); });
+    $$('.anima, .anima-grifo').forEach(function (el) { el.classList.add('visto', 'ja'); });
     return;
   }
 
-  ANIMA.forEach(function (par) {
-    $$(par[0]).forEach(function (el) {
-      el.classList.add('anima');
-      if (par[1]) el.classList.add(par[1]);
-    });
-  });
+  $$(ANIMA).forEach(function (el) { el.classList.add('anima'); });
   $$('h1 mark, h2 mark').forEach(function (el) { el.classList.add('anima-grifo'); });
 
-  // Contagem dos números (132, 48, 26, 7 dias, 10 e 20 minutos) quando aparecem.
+  // Contagem dos números (132, 48, 26, 7 dias, 10 e 20 minutos) na primeira vez em que aparecem.
   function contar(el) {
     let alvo = el.querySelector('b');
-    if (!alvo) return;
-    if (!alvo.dataset.final) alvo.dataset.final = alvo.textContent;
-    let m = alvo.dataset.final.match(/^(\d+)(.*)$/);
+    let m = alvo && alvo.textContent.match(/^(\d+)(.*)$/);
     if (!m) return;
-    let fim = +m[1], resto = m[2], t0 = performance.now(), dur = 900;
-    let vez = String((+alvo.dataset.vez || 0) + 1);
-    alvo.dataset.vez = vez;
+    let final = alvo.textContent, fim = +m[1], resto = m[2], t0 = performance.now(), dur = 800;
     (function passo(t) {
-      if (alvo.dataset.vez !== vez) return;
       let k = Math.max(0, Math.min(1, (t - t0) / dur)), suave = 1 - Math.pow(1 - k, 3);
       alvo.textContent = Math.round(fim * suave) + resto;
-      if (k < 1) requestAnimationFrame(passo); else alvo.textContent = alvo.dataset.final;
+      if (k < 1) requestAnimationFrame(passo); else alvo.textContent = final;
     })(t0);
   }
 
-  // Um item conta como "na tela" quando quase metade dele aparece (ou um bom pedaço, se for alto), abaixo do
-  // cabeçalho fixo. Ao sair, guarda se saiu por cima ou por baixo, para voltar pelo mesmo lado.
-  let passos = [];
-  for (let n = 0; n <= 20; n++) passos.push(n / 20);
-  const ver = new IntersectionObserver(function (itens) {
+  let faltam = $$('.anima, .anima-grifo');
+  let ultimoY = window.scrollY, subindo = false, marcado = false;
+  let ver;
+  function mostrar(el, semAnimar, ordem) {
+    let onde = faltam.indexOf(el);
+    if (onde < 0) return;
+    faltam.splice(onde, 1);
+    ver.unobserve(el);
+    if (semAnimar) el.classList.add('ja');
+    else {
+      el.style.setProperty('--i', ordem);
+      if (el.matches('.fato, .minutos div')) contar(el);
+    }
+    el.classList.add('visto');
+  }
+  ver = new IntersectionObserver(function (itens) {
     let ordem = 0;
     itens.forEach(function (i) {
-      let el = i.target, alto = i.rootBounds ? i.rootBounds.height : window.innerHeight;
-      let dentro = i.isIntersecting && (i.intersectionRatio >= 0.45 || i.intersectionRect.height >= Math.min(220, alto * 0.3));
-      if (dentro === el.classList.contains('visto')) return;
-      if (dentro) {
-        el.style.setProperty('--i', Math.min(ordem++, 5));
-        el.classList.add('visto');
-        if (el.matches('.fato, .minutos div')) contar(el);
-      } else {
-        let meio = i.boundingClientRect.top + i.boundingClientRect.height / 2;
-        el.classList.toggle('acima', meio < alto / 2);
-        el.classList.remove('visto');
-      }
+      if (!i.isIntersecting) return;
+      let porCima = subindo || i.boundingClientRect.top < 0;
+      mostrar(i.target, porCima, porCima ? 0 : Math.min(ordem++, 4));
     });
-  }, { rootMargin: '-68px 0px 0px 0px', threshold: passos });
-  $$('.anima, .anima-grifo').forEach(function (el) { ver.observe(el); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  faltam.forEach(function (el) { ver.observe(el); });
 
-  // Movimento ligado à rolagem: só calcula para o que está perto da tela, uma vez por quadro.
-  let perto = [], marcado = false;
-  function quadro() {
+  // Ao rolar: o que ficou para cima da tela sem ter sido visto, e tudo o que aparece enquanto a pessoa sobe,
+  // fica visível direto. Quando não falta mais nada, para de escutar a rolagem.
+  function varrer() {
     marcado = false;
-    let alto = window.innerHeight, pagina = doc.documentElement.scrollHeight - alto;
-    if (topo) topo.style.setProperty('--rolagem', pagina > 0 ? Math.min(1, window.scrollY / pagina).toFixed(4) : 0);
-    perto.forEach(function (el) {
+    let alto = window.innerHeight;
+    faltam.slice().forEach(function (el) {
       let r = el.getBoundingClientRect();
-      let p = (alto / 2 - (r.top + r.height / 2)) / ((alto + r.height) / 2);
-      el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+      if (r.bottom < 0 || (subindo && r.top < alto)) mostrar(el, true, 0);
     });
+    if (!faltam.length) window.removeEventListener('scroll', aoRolar);
   }
-  function pedir() { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } }
-  const vizinho = new IntersectionObserver(function (itens) {
-    itens.forEach(function (i) {
-      let onde = perto.indexOf(i.target);
-      if (i.isIntersecting && onde < 0) perto.push(i.target);
-      if (!i.isIntersecting && onde >= 0) perto.splice(onde, 1);
-    });
-    pedir();
-  }, { rootMargin: '20% 0px 20% 0px' });
-  $$(ROLA).forEach(function (el) { vizinho.observe(el); });
-  window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
-  pedir();
+  function aoRolar() {
+    let y = window.scrollY;
+    if (y !== ultimoY) subindo = y < ultimoY;
+    ultimoY = y;
+    if (!marcado) { marcado = true; requestAnimationFrame(varrer); }
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  varrer();
 })();
