@@ -263,13 +263,14 @@
     });
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botaoMenu.setAttribute('aria-expanded', 'false'); } });
   }
-  let calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window) {
-    const ver = new IntersectionObserver(function (itens) {
-      itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('visto'); ver.unobserve(i.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.surge').forEach(function (el) { ver.observe(el); });
-    // Os vídeos só carregam e tocam quando aparecem na tela (sem som, em repetição).
+
+  /* ---------- Movimento: aparece e some ao rolar, grifo, contagem e movimento ligado à rolagem ---------- */
+  let calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let temIO = 'IntersectionObserver' in window;
+  window.__wm = 1; // avisa o script do <head> de que este arquivo carregou
+
+  // Os vídeos só carregam e tocam quando aparecem na tela (sem som, em repetição).
+  if (temIO) {
     let tocar = new IntersectionObserver(function (itens) {
       itens.forEach(function (i) {
         let v = i.target;
@@ -277,7 +278,100 @@
       });
     }, { threshold: 0.35 });
     $$('video[data-auto]').forEach(function (v) { tocar.observe(v); });
-  } else {
-    $$('.surge').forEach(function (el) { el.classList.add('visto'); });
   }
+
+  // O que anima na página inicial. Cada linha: seletor e variação (classe extra em estilo.css).
+  // Os itens da abertura já saem do molde com a classe "anima", para não piscarem ao carregar.
+  const ANIMA = [
+    ['.fato, .video, .passo, .plano, .faq details, .cofre li', ''],
+    ['.texto > .pill, .texto > h2, .texto > .lead, .texto .checks li, .aviso', ''],
+    ['.sec-head > *, .inclui li', ''],
+    ['.faixa > div:first-child > *, .cofre > div > *', ''],
+    ['.final > .pill, .final > h2, .final > .lead, .final > .lista, .final > .note', ''],
+    ['.cena, .faixa, .cofre, .final, .pratos', 'zoom'],
+    ['.medalha, .minutos div', 'pula'],
+  ];
+  // Quem recebe --p (posição na tela, de -1 a 1) para o movimento ligado à rolagem.
+  const ROLA = '.palco, .cena, .pratos, .minutos, .videos';
+
+  if (!$('.hero') || calmo || !temIO) {
+    // Outras páginas, movimento reduzido ou navegador antigo: tudo visível, sem animação.
+    $$('.anima, .anima-grifo').forEach(function (el) { el.classList.add('visto'); });
+    return;
+  }
+
+  ANIMA.forEach(function (par) {
+    $$(par[0]).forEach(function (el) {
+      el.classList.add('anima');
+      if (par[1]) el.classList.add(par[1]);
+    });
+  });
+  $$('h1 mark, h2 mark').forEach(function (el) { el.classList.add('anima-grifo'); });
+
+  // Contagem dos números (132, 48, 26, 7 dias, 10 e 20 minutos) quando aparecem.
+  function contar(el) {
+    let alvo = el.querySelector('b');
+    if (!alvo) return;
+    if (!alvo.dataset.final) alvo.dataset.final = alvo.textContent;
+    let m = alvo.dataset.final.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    let fim = +m[1], resto = m[2], t0 = performance.now(), dur = 900;
+    let vez = String((+alvo.dataset.vez || 0) + 1);
+    alvo.dataset.vez = vez;
+    (function passo(t) {
+      if (alvo.dataset.vez !== vez) return;
+      let k = Math.max(0, Math.min(1, (t - t0) / dur)), suave = 1 - Math.pow(1 - k, 3);
+      alvo.textContent = Math.round(fim * suave) + resto;
+      if (k < 1) requestAnimationFrame(passo); else alvo.textContent = alvo.dataset.final;
+    })(t0);
+  }
+
+  // Um item conta como "na tela" quando quase metade dele aparece (ou um bom pedaço, se for alto), abaixo do
+  // cabeçalho fixo. Ao sair, guarda se saiu por cima ou por baixo, para voltar pelo mesmo lado.
+  let passos = [];
+  for (let n = 0; n <= 20; n++) passos.push(n / 20);
+  const ver = new IntersectionObserver(function (itens) {
+    let ordem = 0;
+    itens.forEach(function (i) {
+      let el = i.target, alto = i.rootBounds ? i.rootBounds.height : window.innerHeight;
+      let dentro = i.isIntersecting && (i.intersectionRatio >= 0.45 || i.intersectionRect.height >= Math.min(220, alto * 0.3));
+      if (dentro === el.classList.contains('visto')) return;
+      if (dentro) {
+        el.style.setProperty('--i', Math.min(ordem++, 5));
+        el.classList.add('visto');
+        if (el.matches('.fato, .minutos div')) contar(el);
+      } else {
+        let meio = i.boundingClientRect.top + i.boundingClientRect.height / 2;
+        el.classList.toggle('acima', meio < alto / 2);
+        el.classList.remove('visto');
+      }
+    });
+  }, { rootMargin: '-68px 0px 0px 0px', threshold: passos });
+  $$('.anima, .anima-grifo').forEach(function (el) { ver.observe(el); });
+
+  // Movimento ligado à rolagem: só calcula para o que está perto da tela, uma vez por quadro.
+  let perto = [], marcado = false;
+  function quadro() {
+    marcado = false;
+    let alto = window.innerHeight, pagina = doc.documentElement.scrollHeight - alto;
+    if (topo) topo.style.setProperty('--rolagem', pagina > 0 ? Math.min(1, window.scrollY / pagina).toFixed(4) : 0);
+    perto.forEach(function (el) {
+      let r = el.getBoundingClientRect();
+      let p = (alto / 2 - (r.top + r.height / 2)) / ((alto + r.height) / 2);
+      el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+    });
+  }
+  function pedir() { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } }
+  const vizinho = new IntersectionObserver(function (itens) {
+    itens.forEach(function (i) {
+      let onde = perto.indexOf(i.target);
+      if (i.isIntersecting && onde < 0) perto.push(i.target);
+      if (!i.isIntersecting && onde >= 0) perto.splice(onde, 1);
+    });
+    pedir();
+  }, { rootMargin: '20% 0px 20% 0px' });
+  $$(ROLA).forEach(function (el) { vizinho.observe(el); });
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  pedir();
 })();
