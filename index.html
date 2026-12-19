@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wellmint: treino, receitas e bem-estar no seu ritmo</title>
-<meta name="description" content="O Wellmint monta o seu treino, sugere receitas e mostra a sua evolução. Em breve para iPhone e Android.">
+<meta name="description" content="O Wellmint monta o seu treino, sugere receitas do dia a dia e mostra a sua evolução. Em breve para iPhone e Android.">
+<link rel="canonical" href="https://wellmint.com.br/">
 <meta property="og:title" content="Wellmint: treino, receitas e bem-estar no seu ritmo">
-<meta property="og:description" content="O Wellmint monta o seu treino, sugere receitas e mostra a sua evolução. Em breve para iPhone e Android.">
+<meta property="og:description" content="O Wellmint monta o seu treino, sugere receitas do dia a dia e mostra a sua evolução. Em breve para iPhone e Android.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Wellmint">
 <meta property="og:url" content="https://wellmint.com.br/">
 <meta property="og:image" content="https://wellmint.com.br/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,36 +20,307 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wellmint.com.br/#org","name":"Wellmint","url":"https://wellmint.com.br/","logo":"https://wellmint.com.br/apple-touch-icon.png","email":"contato@wellmint.com.br","sameAs":["https://www.instagram.com/wellmintapp"]},{"@type":"WebSite","@id":"https://wellmint.com.br/#site","url":"https://wellmint.com.br/","name":"Wellmint","inLanguage":"pt-BR","publisher":{"@id":"https://wellmint.com.br/#org"}}]}</script>
+<link rel="preload" as="image" href="app/hoje.webp" type="image/webp">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
-  <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="mailto:contato@wellmint.com.br">Contato</a></nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false"><span class="sr">Menu</span><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a><a href="duvidas.html">Dúvidas</a>
+      <a class="btn sm" href="./#lista">Quero ser avisado</a>
+    </nav>
+  </div>
 </header>
-
+<div id="conteudo">
 <main>
 <section class="hero">
-  <span class="pill">Em breve para iPhone e Android</span>
-  <h1>Cabe no seu <mark>dia.</mark></h1>
-  <p class="lead">O Wellmint monta o seu treino, sugere receitas gostosas e mostra a sua evolução, tudo no seu ritmo e sem complicação.</p>
-  <a class="btn" href="mailto:contato@wellmint.com.br?subject=Quero%20saber%20do%20lan%C3%A7amento">Quero saber do lançamento</a>
-  <p class="note">O app está em fase de testes. Escreva para a gente e avisamos quando chegar às lojas.</p>
+  <div class="wrap">
+    <div>
+      <span class="pill">Em breve para iPhone e Android</span>
+      <h1>Cabe no seu <mark>dia.</mark></h1>
+      <p class="lead">O Wellmint monta o seu treino, sugere receitas do dia a dia e mostra a sua evolução. No seu ritmo, com o tempo e o equipamento que você tem.</p>
+      
+  <form class="lista" id="lista-topo" novalidate>
+    <label class="sr" for="email-topo">Seu e-mail</label>
+    <input type="email" id="email-topo" name="email" placeholder="Seu melhor e-mail" autocomplete="email" inputmode="email" required>
+    <input type="text" name="site" tabindex="-1" autocomplete="off" hidden>
+    <button class="btn" type="submit">Quero ser avisado</button>
+    <div class="escolha" role="group" aria-label="Qual é o seu celular?">
+      <span>Meu celular é</span>
+      <label><input type="radio" name="plataforma" value="iphone"> iPhone</label>
+      <label><input type="radio" name="plataforma" value="android"> Android</label>
+    </div>
+  </form>
+  <p class="lista-erro" role="alert" hidden></p>
+  <p class="note">Usamos o seu e-mail só para avisar do lançamento. Para sair da lista, é só escrever para <a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a>. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+    </div>
+    <div class="palco" aria-hidden="true">
+      <div class="phone p2"><img src="app/receita.webp" alt="" width="600" height="1298" decoding="async"></div>
+      <div class="phone p1"><img src="app/hoje.webp" alt="" width="600" height="1298" decoding="async" fetchpriority="high"></div>
+      <div class="phone p3"><img src="app/evolucao.webp" alt="" width="600" height="1298" decoding="async"></div>
+    </div>
+  </div>
 </section>
-<section class="grid">
-  <div class="card lime"><h3>Treino do seu jeito</h3><p>Um plano feito para a sua rotina, o seu nível e o tempo que você tem hoje.</p></div>
-  <div class="card mint"><h3>Comida do dia a dia</h3><p>Receitas práticas com lista de compras pronta e um diário para anotar o que você comeu.</p></div>
-  <div class="card dark"><h3>Sua evolução à vista</h3><p>Constância, recordes e resumo da semana para você ver o quanto já andou.</p></div>
-</section>
-<section class="band">
-  <div><h2>Seus dados são seus</h2><p>Não vendemos dados e não usamos informações de saúde para publicidade.</p></div>
-  <a class="btn alt" href="privacidade.html" style="margin:0">Ler a Política de Privacidade</a>
-</section>
-</main>
-<footer>
-  <div><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a></div>
-  <div>© 2026 Wellmint. Cabe no seu dia.</div>
-</footer>
+
+<div class="wrap">
+  <section class="fatos" aria-label="O Wellmint em números">
+    <div class="fato"><b>132</b><span>exercícios, todos com vídeo</span></div>
+    <div class="fato"><b>48</b><span>receitas com foto e modo de preparo</span></div>
+    <div class="fato"><b>26</b><span>medalhas para comemorar a constância</span></div>
+    <div class="fato"><b>7 dias</b><span>grátis para conhecer o app inteiro</span></div>
+  </section>
+
+  <section class="sec" id="treino">
+    <div class="duo">
+      <div class="texto surge">
+        <span class="pill">Treino</span>
+        <h2>Um plano montado para a sua rotina.</h2>
+        <p class="lead">Você responde algumas perguntas, em menos de 2 minutos, e recebe a semana pronta: o que fazer, quantas séries e com qual carga começar.</p>
+        <ul class="checks">
+          <li><b>Do seu jeito.</b> Objetivo, nível, dias da semana e tempo por treino entram na conta.</li>
+          <li><b>Onde você estiver.</b> Academia completa, academia de condomínio, em casa ou só com o peso do corpo.</li>
+          <li><b>Carga que acompanha você.</b> A cada treino registrado, o app sugere a próxima carga.</li>
+          <li><b>Cuidado com o corpo.</b> Avisou de uma dor ou lesão? O plano evita os exercícios que pesam nessa região.</li>
+          <li><b>Tem ficha do personal?</b> Cadastre a sua e use o app para registrar e evoluir.</li>
+        </ul>
+      </div>
+      <div class="cena lime surge">
+        <div class="phone a"><img src="app/plano.webp" alt="Tela Seu plano do Wellmint, com os dias de treino e a lista de exercícios do Superior 1" width="600" height="1298" loading="lazy" decoding="async"></div>
+        <div class="phone b"><img src="app/exercicio.webp" alt="Tela de um exercício no Wellmint, com vídeo, músculos trabalhados, dicas e recorde" width="600" height="1298" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="videos surge">
+      <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/agachamento_livre.webp" width="480" height="646" aria-label="Vídeo do exercício Agachamento livre"><source src="videos/agachamento_livre.mp4" type="video/mp4"></video><figcaption>Agachamento livre</figcaption></figure>
+      <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/flexao.webp" width="480" height="646" aria-label="Vídeo do exercício Flexão de braço"><source src="videos/flexao.mp4" type="video/mp4"></video><figcaption>Flexão de braço</figcaption></figure>
+      <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/prancha_lateral.webp" width="480" height="646" aria-label="Vídeo do exercício Prancha lateral"><source src="videos/prancha_lateral.mp4" type="video/mp4"></video><figcaption>Prancha lateral</figcaption></figure>
+    </div>
+    <p class="aviso">Cada exercício tem vídeo, com o músculo trabalhado em destaque e dicas de execução.</p>
+  </section>
+
+  <section class="faixa surge" id="preguica">
+    <div>
+      <span class="pill escuro">Treino da preguiça</span>
+      <h2>Pouco também <mark>conta.</mark></h2>
+      <p>Tem dia em que a energia não vem. Para esses dias, o Wellmint tem um treino curtinho, que mantém você em movimento sem pesar. Amanhã o plano continua de onde parou.</p>
+    </div>
+    <div class="minutos" aria-hidden="true">
+      <div><b>10</b><span>minutos</span></div>
+      <div><b>20</b><span>minutos</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="alimentacao">
+    <div class="duo inv">
+      <div class="texto surge">
+        <span class="pill">Alimentação</span>
+        <h2>Comida de verdade, do mercado.</h2>
+        <p class="lead">Receitas práticas, com ingredientes que você encontra em qualquer mercado, e um diário simples para anotar o que comeu.</p>
+        <ul class="checks">
+          <li><b>48 receitas com foto.</b> Marmitas, pratos de até 15 minutos, pré e pós-treino e opções vegetarianas.</li>
+          <li><b>Lista de compras pronta.</b> Os ingredientes das receitas da semana, já somados.</li>
+          <li><b>Diário sem trabalho.</b> Busque o alimento, leia o código de barras ou tire uma foto do prato.</li>
+          <li><b>Suas próprias receitas.</b> Monte com os alimentos da base e veja a soma.</li>
+        </ul>
+        <p class="aviso">Conteúdo geral de alimentação. Não é prescrição de dieta e não substitui o acompanhamento de nutricionista.</p>
+      </div>
+      <div class="cena peach surge">
+        <div class="phone a"><img src="app/receitas.webp" alt="Tela de receitas do Wellmint, com cardápio da semana, sugestões e coleções" width="600" height="1298" loading="lazy" decoding="async"></div>
+        <div class="phone b"><img src="app/diario.webp" alt="Tela do diário alimentar do Wellmint, com o total do dia, água e refeições" width="600" height="1298" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
 </div>
+<div class="pratos surge" tabindex="0" role="group" aria-label="Algumas receitas do app">
+  <figure class="prato"><img src="receitas/frango_batata_doce.webp" alt="Frango grelhado com batata-doce" width="640" height="480" loading="lazy" decoding="async"><figcaption>Frango grelhado com batata-doce<small>30 min</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/crepioca.webp" alt="Crepioca de frango" width="640" height="480" loading="lazy" decoding="async"><figcaption>Crepioca de frango<small>10 min</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/arroz_feijao_patinho.webp" alt="Prato feito: arroz, feijão e patinho" width="640" height="480" loading="lazy" decoding="async"><figcaption>Prato feito: arroz, feijão e patinho<small>Marmita</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/strogonoff.webp" alt="Strogonoff de frango" width="640" height="480" loading="lazy" decoding="async"><figcaption>Strogonoff de frango<small>25 min</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/tilapia_legumes.webp" alt="Tilápia assada com legumes" width="640" height="480" loading="lazy" decoding="async"><figcaption>Tilápia assada com legumes<small>Jantar</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/overnight.webp" alt="Overnight oats de banana" width="640" height="480" loading="lazy" decoding="async"><figcaption>Overnight oats de banana<small>Café da manhã</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/wrap_atum.webp" alt="Wrap de atum" width="640" height="480" loading="lazy" decoding="async"><figcaption>Wrap de atum<small>Para dia corrido</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/grao_bico.webp" alt="Salada de grão-de-bico" width="640" height="480" loading="lazy" decoding="async"><figcaption>Salada de grão-de-bico<small>Vegetariana</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/tapioca_ovo.webp" alt="Tapioca com ovo e queijo" width="640" height="480" loading="lazy" decoding="async"><figcaption>Tapioca com ovo e queijo<small>Café da manhã</small></figcaption></figure>
+  <figure class="prato"><img src="receitas/panqueca_banana.webp" alt="Panqueca de banana e aveia" width="640" height="480" loading="lazy" decoding="async"><figcaption>Panqueca de banana e aveia<small>Pré-treino</small></figcaption></figure>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="evolucao">
+    <div class="duo">
+      <div class="texto surge">
+        <span class="pill">Evolução</span>
+        <h2>Veja o quanto você já andou.</h2>
+        <p class="lead">Constância aparece quando a gente enxerga. O Wellmint mostra a sua semana, o seu mês e o seu ano, sem cobrança.</p>
+        <ul class="checks">
+          <li><b>Semanas seguidas.</b> Bateu a meta de treinos da semana? A sequência cresce.</li>
+          <li><b>Recordes e cargas.</b> O histórico de cada exercício, com gráfico.</li>
+          <li><b>Equilíbrio muscular.</b> Para onde foram as suas séries, região por região.</li>
+          <li><b>Peso, medidas e fotos.</b> Se você quiser acompanhar, no intervalo que escolher.</li>
+          <li><b>Resumo para compartilhar.</b> Um cartão do seu período para mandar para quem treina com você.</li>
+        </ul>
+      </div>
+      <div class="cena mint surge">
+        <div class="phone a"><img src="app/conquistas.webp" alt="Tela Conquistas do Wellmint, com as semanas seguidas e as medalhas" width="600" height="1298" loading="lazy" decoding="async"></div>
+        <div class="phone b"><img src="app/musculos.webp" alt="Tela Equilíbrio muscular do Wellmint, com as séries por região do corpo" width="600" height="1298" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="medalhas surge">
+      <div class="medalha"><img src="medalhas/treinos-10.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Dois dígitos</div>
+      <div class="medalha"><img src="medalhas/semanas-4.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Um mês inteiro</div>
+      <div class="medalha"><img src="medalhas/sequencia-8.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Sequência firme</div>
+      <div class="medalha"><img src="medalhas/cardapio-7.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Semana no cardápio</div>
+      <div class="medalha"><img src="medalhas/volume-10.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Carga acumulada</div>
+      <div class="medalha"><img src="medalhas/treinos-100.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Cem treinos</div>
+    </div>
+    <p class="aviso">São 26 medalhas para os marcos do caminho: primeiros treinos, semanas completas, sequências e mais.</p>
+  </section>
+
+  <section class="sec" id="como-funciona" style="padding-top:0">
+    <div class="sec-head surge">
+      <span class="pill">Como funciona</span>
+      <h2>Três passos e o treino está na mão.</h2>
+    </div>
+    <div class="passos surge">
+      <div class="passo"><h3>Conte como é a sua rotina</h3><p>Objetivo, nível, dias livres, onde você treina e o que tem de equipamento. Leva menos de 2 minutos.</p></div>
+      <div class="passo"><h3>Receba o seu plano</h3><p>A semana chega pronta, com os treinos do dia, as cargas sugeridas e receitas para acompanhar.</p></div>
+      <div class="passo"><h3>Treine e acompanhe</h3><p>Registre as séries em poucos toques. O app ajusta a carga e mostra a sua evolução.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="planos" style="padding-top:0">
+    <div class="lado">
+      <div class="sec-head surge">
+        <span class="pill">Planos</span>
+        <h2>Comece com 7 dias grátis.</h2>
+        <p class="lead">Acesso completo nos dois planos. A cobrança só começa no fim do teste e você cancela quando quiser, direto na loja do seu celular.</p>
+      </div>
+      <div class="surge">
+        <div class="planos">
+          <div class="plano destaque"><span class="selo">Economize 62%</span><h3>Anual</h3><div class="preco">R$ 179,90 <small>por ano</small></div><p>Sai a R$ 14,99 por mês</p></div>
+          <div class="plano"><h3>Mensal</h3><div class="preco">R$ 39,90 <small>por mês</small></div><p>Cobrado mês a mês</p></div>
+        </div>
+        <ul class="inclui">
+          <li>Plano de treino montado para você</li>
+          <li>Carga sugerida a cada treino</li>
+          <li>132 exercícios com vídeo</li>
+          <li>48 receitas e lista de compras</li>
+          <li>Diário alimentar com foto do prato</li>
+          <li>Evolução, recordes e medalhas</li>
+        </ul>
+        <p class="aviso">Valores previstos para o lançamento. A assinatura é feita pela App Store ou pelo Google Play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cofre surge" id="privacidade">
+    <div>
+      <span class="pill lime">Privacidade</span>
+      <h2>Seus dados são seus.</h2>
+      <p>Treino e alimentação são assunto pessoal. A gente trata assim.</p>
+      <a class="btn alt" href="privacidade.html">Ler a Política de Privacidade</a>
+    </div>
+    <ul>
+      <li>Não vendemos dados<span>Nem os seus, nem os de ninguém.</span></li>
+      <li>Sem anúncios dentro do app<span>Você abre para treinar, não para ver propaganda.</span></li>
+      <li>Saúde fica fora da publicidade<span>Informações de saúde, corpo, treino e alimentação nunca são usadas para anúncios.</span></li>
+      <li>Você no controle<span>Dá para baixar uma cópia dos seus dados e excluir a conta pelo próprio app.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="duvidas">
+    <div class="lado">
+      <div class="sec-head surge">
+        <span class="pill">Dúvidas</span>
+        <h2>Perguntas que todo mundo faz.</h2>
+        <a class="btn alt sm" href="duvidas.html">Ver todas as dúvidas</a>
+      </div>
+      <div class="faq surge">
+      <details><summary>O que é o Wellmint?</summary><p>Um aplicativo que monta o seu treino a partir de algumas perguntas, sugere receitas do dia a dia e mostra a sua evolução. A ideia é caber na sua rotina: no tempo que você tem, no lugar onde você treina e com o equipamento que estiver à mão.</p></details>
+    <details><summary>Quando o app chega às lojas?</summary><p>O Wellmint está em fase de testes e vai sair para iPhone e Android. Deixe o seu e-mail na lista e avisamos no dia do lançamento.</p></details>
+    <details><summary>Preciso de academia?</summary><p>Não. Você escolhe onde treina: academia completa, academia pequena ou de condomínio, em casa com o equipamento que tiver, ou só com o peso do corpo. O plano usa apenas o que você marcou.</p></details>
+    <details><summary>Já tenho o treino do meu personal. Posso usar?</summary><p>Pode. Em vez de receber um plano montado pelo app, você cadastra a sua ficha e usa o Wellmint para registrar as cargas e acompanhar a evolução.</p></details>
+    <details><summary>O Wellmint monta dieta?</summary><p>Não. O app traz receitas, sugestões de cardápio e um diário para você anotar o que comeu. É conteúdo geral de alimentação: não é prescrição de dieta e não substitui o acompanhamento de nutricionista.</p></details>
+    <details><summary>Quanto vai custar?</summary><p>Os valores previstos são R$ 179,90 no plano anual (sai a r$ 14,99 por mês) ou R$ 39,90 no plano mensal. Os dois começam com 7 dias grátis.</p></details>
+    <details><summary>O que o Wellmint faz com os meus dados?</summary><p>Usa para montar o seu treino e mostrar a sua evolução. Não vendemos dados, o app não mostra anúncios e as informações de saúde nunca são usadas para publicidade. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final escura surge" id="lista">
+    <span class="pill escuro">Lista de espera</span>
+    <h2>Seja avisado no dia do <mark>lançamento.</mark></h2>
+    <p class="lead">Um e-mail só, quando o Wellmint chegar à loja do seu celular.</p>
+    
+  <form class="lista" id="lista-fim" novalidate>
+    <label class="sr" for="email-fim">Seu e-mail</label>
+    <input type="email" id="email-fim" name="email" placeholder="Seu melhor e-mail" autocomplete="email" inputmode="email" required>
+    <input type="text" name="site" tabindex="-1" autocomplete="off" hidden>
+    <button class="btn" type="submit">Quero ser avisado</button>
+    <div class="escolha" role="group" aria-label="Qual é o seu celular?">
+      <span>Meu celular é</span>
+      <label><input type="radio" name="plataforma" value="iphone"> iPhone</label>
+      <label><input type="radio" name="plataforma" value="android"> Android</label>
+    </div>
+  </form>
+  <p class="lista-erro" role="alert" hidden></p>
+  <p class="note">Usamos o seu e-mail só para avisar do lançamento. Para sair da lista, é só escrever para <a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a>. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+  </section>
+</div>
+</main></div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="sobre">
+        <img src="logo.svg" alt="Wellmint" width="131" height="25">
+        <p>Treino, receitas e bem-estar no seu ritmo. Cabe no seu dia.</p>
+        <a href="https://www.instagram.com/wellmintapp" rel="noopener">Instagram @wellmintapp</a>
+      </div>
+      <div>
+        <h4>O app</h4>
+        <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="duvidas.html">Dúvidas frequentes</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a><a href="excluir-conta.html">Excluir conta</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Cookies</a><button class="link" type="button" data-abre-cookies>Preferências de cookies</button>
+      </div>
+    </div>
+    <div class="fim">
+      <p>O Wellmint traz conteúdo geral de treino e alimentação e não substitui a orientação de profissionais de saúde.</p>
+      <p>© 2026 Wellmint</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <h2>Cookies: você escolhe</h2>
+  <p>Usamos cookies para contar as visitas e para medir os nossos anúncios. Eles só são ligados se você aceitar. Saiba mais em <a href="cookies.html">Cookies</a>.</p>
+  <div class="acoes">
+    <button class="btn" type="button" data-ck="aceitar">Aceitar</button>
+    <button class="btn alt" type="button" data-ck="recusar">Recusar</button>
+    <button class="btn txt" type="button" data-ck="escolher">Escolher</button>
+  </div>
+</div>
+<dialog class="pref" id="cookies-pref" aria-labelledby="pref-titulo">
+  <form method="dialog">
+    <h2 id="pref-titulo">Preferências de cookies</h2>
+    <p>Escolha o que o site pode ligar no seu navegador. Dá para mudar quando quiser.</p>
+    <div class="item"><div><b>Necessários</b><span>Guardam a sua escolha sobre os cookies.</span></div><em>Sempre ligados</em></div>
+    <div class="item"><label for="ck-audiencia"><b>Audiência</b><span>Contam as visitas e mostram quais páginas ajudam mais.</span></label><span class="chave"><input type="checkbox" id="ck-audiencia"><i></i></span></div>
+    <div class="item"><label for="ck-anuncios"><b>Anúncios</b><span>Mostram se os nossos anúncios no Meta, no TikTok e no Google funcionam.</span></label><span class="chave"><input type="checkbox" id="ck-anuncios"><i></i></span></div>
+    <div class="acoes">
+      <button class="btn" type="submit" data-ck="salvar">Salvar escolha</button>
+      <button class="btn alt" type="button" data-ck="aceitar">Aceitar todos</button>
+      <button class="btn alt" type="button" data-ck="recusar">Recusar todos</button>
+    </div>
+  </form>
+</dialog>
+<script src="site.js" defer></script>
 </body>
 </html>
