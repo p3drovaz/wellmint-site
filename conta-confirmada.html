@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sem-medicao>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-mail confirmado | Wellmint</title>
 <meta name="description" content="Confirmação do e-mail da sua conta Wellmint.">
+<link rel="canonical" href="https://wellmint.com.br/conta-confirmada.html">
 <meta property="og:title" content="E-mail confirmado | Wellmint">
 <meta property="og:description" content="Confirmação do e-mail da sua conta Wellmint.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Wellmint">
 <meta property="og:url" content="https://wellmint.com.br/conta-confirmada.html">
 <meta property="og:image" content="https://wellmint.com.br/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,12 +32,18 @@
 </script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
-  <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="mailto:contato@wellmint.com.br">Contato</a></nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false"><span class="sr">Menu</span><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a><a href="duvidas.html">Dúvidas</a>
+      <a class="btn sm" href="./#lista">Quero ser avisado</a>
+    </nav>
+  </div>
 </header>
-
+<div id="conteudo"><div class="wrap">
 <main class="narrow">
 <article id="ok">
   <span class="pill">Sua conta</span>
@@ -57,11 +66,35 @@
     if (window.__vencido) document.getElementById('erro-motivo').textContent = 'O link venceu ou já foi usado. Se você já confirmou antes, é só entrar no app.';
   }
 </script>
-</main>
+</main></div></div>
 <footer>
-  <div><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a></div>
-  <div>© 2026 Wellmint. Cabe no seu dia.</div>
+  <div class="wrap">
+    <div class="cols">
+      <div class="sobre">
+        <img src="logo.svg" alt="Wellmint" width="131" height="25">
+        <p>Treino, receitas e bem-estar no seu ritmo. Cabe no seu dia.</p>
+        <a href="https://www.instagram.com/wellmintapp" rel="noopener">Instagram @wellmintapp</a>
+      </div>
+      <div>
+        <h4>O app</h4>
+        <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="duvidas.html">Dúvidas frequentes</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a><a href="excluir-conta.html">Excluir conta</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Cookies</a>
+      </div>
+    </div>
+    <div class="fim">
+      <p>O Wellmint traz conteúdo geral de treino e alimentação e não substitui a orientação de profissionais de saúde.</p>
+      <p>© 2026 Wellmint</p>
+    </div>
+  </div>
 </footer>
-</div>
+
+<script src="site.js" defer></script>
 </body>
 </html>
