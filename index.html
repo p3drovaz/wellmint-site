@@ -20,6 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>/* Liga as animações já na primeira pintura. Se o site.js não carregar em 3 s, mostra tudo sem animação. */(function(d){d.classList.add('js');setTimeout(function(){if(!window.__wm)d.classList.remove('js')},3000)})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wellmint.com.br/#org","name":"Wellmint","url":"https://wellmint.com.br/","logo":"https://wellmint.com.br/apple-touch-icon.png","email":"contato@wellmint.com.br","sameAs":["https://www.instagram.com/wellmintapp"]},{"@type":"WebSite","@id":"https://wellmint.com.br/#site","url":"https://wellmint.com.br/","name":"Wellmint","inLanguage":"pt-BR","publisher":{"@id":"https://wellmint.com.br/#org"}}]}</script>
 <link rel="preload" as="image" href="app/hoje.webp" type="image/webp">
 </head>
@@ -40,10 +41,10 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="pill">Em breve para iPhone e Android</span>
-      <h1>Cabe no seu <mark>dia.</mark></h1>
-      <p class="lead">O Wellmint monta o seu treino, sugere receitas do dia a dia e mostra a sua evolução. No seu ritmo, com o tempo e o equipamento que você tem.</p>
-      
+      <span class="pill anima">Em breve para iPhone e Android</span>
+      <h1 class="anima">Cabe no seu <mark class="anima-grifo">dia.</mark></h1>
+      <p class="lead anima">O Wellmint monta o seu treino, sugere receitas do dia a dia e mostra a sua evolução. No seu ritmo, com o tempo e o equipamento que você tem.</p>
+      <div class="anima">
   <form class="lista" id="lista-topo" novalidate>
     <label class="sr" for="email-topo">Seu e-mail</label>
     <input type="email" id="email-topo" name="email" placeholder="Seu melhor e-mail" autocomplete="email" inputmode="email" required>
@@ -56,7 +57,7 @@
     </div>
   </form>
   <p class="lista-erro" role="alert" hidden></p>
-  <p class="note">Usamos o seu e-mail só para avisar do lançamento. Para sair da lista, é só escrever para <a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a>. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <p class="note">Usamos o seu e-mail só para avisar do lançamento. Para sair da lista, é só escrever para <a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a>. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p></div>
     </div>
     <div class="palco" aria-hidden="true">
       <div class="phone p2"><img src="app/receita.webp" alt="" width="600" height="1298" decoding="async"></div>
@@ -76,7 +77,7 @@
 
   <section class="sec" id="treino">
     <div class="duo">
-      <div class="texto surge">
+      <div class="texto">
         <span class="pill">Treino</span>
         <h2>Um plano montado para a sua rotina.</h2>
         <p class="lead">Você responde algumas perguntas, em menos de 2 minutos, e recebe a semana pronta: o que fazer, quantas séries e com qual carga começar.</p>
@@ -88,12 +89,12 @@
           <li><b>Tem ficha do personal?</b> Cadastre a sua e use o app para registrar e evoluir.</li>
         </ul>
       </div>
-      <div class="cena lime surge">
+      <div class="cena lime">
         <div class="phone a"><img src="app/plano.webp" alt="Tela Seu plano do Wellmint, com os dias de treino e a lista de exercícios do Superior 1" width="600" height="1298" loading="lazy" decoding="async"></div>
         <div class="phone b"><img src="app/exercicio.webp" alt="Tela de um exercício no Wellmint, com vídeo, músculos trabalhados, dicas e recorde" width="600" height="1298" loading="lazy" decoding="async"></div>
       </div>
     </div>
-    <div class="videos surge">
+    <div class="videos">
       <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/agachamento_livre.webp" width="480" height="646" aria-label="Vídeo do exercício Agachamento livre"><source src="videos/agachamento_livre.mp4" type="video/mp4"></video><figcaption>Agachamento livre</figcaption></figure>
       <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/flexao.webp" width="480" height="646" aria-label="Vídeo do exercício Flexão de braço"><source src="videos/flexao.mp4" type="video/mp4"></video><figcaption>Flexão de braço</figcaption></figure>
       <figure class="video"><video data-auto muted loop playsinline preload="none" poster="videos/prancha_lateral.webp" width="480" height="646" aria-label="Vídeo do exercício Prancha lateral"><source src="videos/prancha_lateral.mp4" type="video/mp4"></video><figcaption>Prancha lateral</figcaption></figure>
@@ -101,7 +102,7 @@
     <p class="aviso">Cada exercício tem vídeo, com o músculo trabalhado em destaque e dicas de execução.</p>
   </section>
 
-  <section class="faixa surge" id="preguica">
+  <section class="faixa" id="preguica">
     <div>
       <span class="pill escuro">Treino da preguiça</span>
       <h2>Pouco também <mark>conta.</mark></h2>
@@ -115,7 +116,7 @@
 
   <section class="sec" id="alimentacao">
     <div class="duo inv">
-      <div class="texto surge">
+      <div class="texto">
         <span class="pill">Alimentação</span>
         <h2>Comida de verdade, do mercado.</h2>
         <p class="lead">Receitas práticas, com ingredientes que você encontra em qualquer mercado, e um diário simples para anotar o que comeu.</p>
@@ -127,14 +128,14 @@
         </ul>
         <p class="aviso">Conteúdo geral de alimentação. Não é prescrição de dieta e não substitui o acompanhamento de nutricionista.</p>
       </div>
-      <div class="cena peach surge">
+      <div class="cena peach">
         <div class="phone a"><img src="app/receitas.webp" alt="Tela de receitas do Wellmint, com cardápio da semana, sugestões e coleções" width="600" height="1298" loading="lazy" decoding="async"></div>
         <div class="phone b"><img src="app/diario.webp" alt="Tela do diário alimentar do Wellmint, com o total do dia, água e refeições" width="600" height="1298" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
 </div>
-<div class="pratos surge" tabindex="0" role="group" aria-label="Algumas receitas do app">
+<div class="pratos" tabindex="0" role="group" aria-label="Algumas receitas do app">
   <figure class="prato"><img src="receitas/frango_batata_doce.webp" alt="Frango grelhado com batata-doce" width="640" height="480" loading="lazy" decoding="async"><figcaption>Frango grelhado com batata-doce<small>30 min</small></figcaption></figure>
   <figure class="prato"><img src="receitas/crepioca.webp" alt="Crepioca de frango" width="640" height="480" loading="lazy" decoding="async"><figcaption>Crepioca de frango<small>10 min</small></figcaption></figure>
   <figure class="prato"><img src="receitas/arroz_feijao_patinho.webp" alt="Prato feito: arroz, feijão e patinho" width="640" height="480" loading="lazy" decoding="async"><figcaption>Prato feito: arroz, feijão e patinho<small>Marmita</small></figcaption></figure>
@@ -150,7 +151,7 @@
 <div class="wrap">
   <section class="sec" id="evolucao">
     <div class="duo">
-      <div class="texto surge">
+      <div class="texto">
         <span class="pill">Evolução</span>
         <h2>Veja o quanto você já andou.</h2>
         <p class="lead">Constância aparece quando a gente enxerga. O Wellmint mostra a sua semana, o seu mês e o seu ano, sem cobrança.</p>
@@ -162,12 +163,12 @@
           <li><b>Resumo para compartilhar.</b> Um cartão do seu período para mandar para quem treina com você.</li>
         </ul>
       </div>
-      <div class="cena mint surge">
+      <div class="cena mint">
         <div class="phone a"><img src="app/conquistas.webp" alt="Tela Conquistas do Wellmint, com as semanas seguidas e as medalhas" width="600" height="1298" loading="lazy" decoding="async"></div>
         <div class="phone b"><img src="app/musculos.webp" alt="Tela Equilíbrio muscular do Wellmint, com as séries por região do corpo" width="600" height="1298" loading="lazy" decoding="async"></div>
       </div>
     </div>
-    <div class="medalhas surge">
+    <div class="medalhas">
       <div class="medalha"><img src="medalhas/treinos-10.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Dois dígitos</div>
       <div class="medalha"><img src="medalhas/semanas-4.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Um mês inteiro</div>
       <div class="medalha"><img src="medalhas/sequencia-8.webp" alt="" width="320" height="320" loading="lazy" decoding="async">Sequência firme</div>
@@ -179,11 +180,11 @@
   </section>
 
   <section class="sec" id="como-funciona" style="padding-top:0">
-    <div class="sec-head surge">
+    <div class="sec-head">
       <span class="pill">Como funciona</span>
       <h2>Três passos e o treino está na mão.</h2>
     </div>
-    <div class="passos surge">
+    <div class="passos">
       <div class="passo"><h3>Conte como é a sua rotina</h3><p>Objetivo, nível, dias livres, onde você treina e o que tem de equipamento. Leva menos de 2 minutos.</p></div>
       <div class="passo"><h3>Receba o seu plano</h3><p>A semana chega pronta, com os treinos do dia, as cargas sugeridas e receitas para acompanhar.</p></div>
       <div class="passo"><h3>Treine e acompanhe</h3><p>Registre as séries em poucos toques. O app ajusta a carga e mostra a sua evolução.</p></div>
@@ -192,12 +193,12 @@
 
   <section class="sec" id="planos" style="padding-top:0">
     <div class="lado">
-      <div class="sec-head surge">
+      <div class="sec-head">
         <span class="pill">Planos</span>
         <h2>Comece com 7 dias grátis.</h2>
         <p class="lead">Acesso completo nos dois planos. A cobrança só começa no fim do teste e você cancela quando quiser, direto na loja do seu celular.</p>
       </div>
-      <div class="surge">
+      <div>
         <div class="planos">
           <div class="plano destaque"><span class="selo">Economize 62%</span><h3>Anual</h3><div class="preco">R$ 179,90 <small>por ano</small></div><p>Sai a R$ 14,99 por mês</p></div>
           <div class="plano"><h3>Mensal</h3><div class="preco">R$ 39,90 <small>por mês</small></div><p>Cobrado mês a mês</p></div>
@@ -215,7 +216,7 @@
     </div>
   </section>
 
-  <section class="cofre surge" id="privacidade">
+  <section class="cofre" id="privacidade">
     <div>
       <span class="pill lime">Privacidade</span>
       <h2>Seus dados são seus.</h2>
@@ -232,12 +233,12 @@
 
   <section class="sec" id="duvidas">
     <div class="lado">
-      <div class="sec-head surge">
+      <div class="sec-head">
         <span class="pill">Dúvidas</span>
         <h2>Perguntas que todo mundo faz.</h2>
         <a class="btn alt sm" href="duvidas.html">Ver todas as dúvidas</a>
       </div>
-      <div class="faq surge">
+      <div class="faq">
       <details><summary>O que é o Wellmint?</summary><p>Um aplicativo que monta o seu treino a partir de algumas perguntas, sugere receitas do dia a dia e mostra a sua evolução. A ideia é caber na sua rotina: no tempo que você tem, no lugar onde você treina e com o equipamento que estiver à mão.</p></details>
     <details><summary>Quando o app chega às lojas?</summary><p>O Wellmint está em fase de testes e vai sair para iPhone e Android. Deixe o seu e-mail na lista e avisamos no dia do lançamento.</p></details>
     <details><summary>Preciso de academia?</summary><p>Não. Você escolhe onde treina: academia completa, academia pequena ou de condomínio, em casa com o equipamento que tiver, ou só com o peso do corpo. O plano usa apenas o que você marcou.</p></details>
@@ -249,7 +250,7 @@
     </div>
   </section>
 
-  <section class="final escura surge" id="lista">
+  <section class="final escura" id="lista">
     <span class="pill escuro">Lista de espera</span>
     <h2>Seja avisado no dia do <mark>lançamento.</mark></h2>
     <p class="lead">Um e-mail só, quando o Wellmint chegar à loja do seu celular.</p>

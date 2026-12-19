@@ -263,13 +263,14 @@
     });
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botaoMenu.setAttribute('aria-expanded', 'false'); } });
   }
-  let calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window) {
-    const ver = new IntersectionObserver(function (itens) {
-      itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('visto'); ver.unobserve(i.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.surge').forEach(function (el) { ver.observe(el); });
-    // Os vídeos só carregam e tocam quando aparecem na tela (sem som, em repetição).
+
+  /* ---------- Movimento: entrada discreta ao descer a página, grifo e contagem ---------- */
+  let calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let temIO = 'IntersectionObserver' in window;
+  window.__wm = 1; // avisa o script do <head> de que este arquivo carregou
+
+  // Os vídeos só carregam e tocam quando aparecem na tela (sem som, em repetição).
+  if (temIO) {
     let tocar = new IntersectionObserver(function (itens) {
       itens.forEach(function (i) {
         let v = i.target;
@@ -277,7 +278,81 @@
       });
     }, { threshold: 0.35 });
     $$('video[data-auto]').forEach(function (v) { tocar.observe(v); });
-  } else {
-    $$('.surge').forEach(function (el) { el.classList.add('visto'); });
   }
+
+  // O que anima na página inicial. Pedido do Pedro (19/12/2026): discreto na descida e nada na subida.
+  // Cada item entra uma vez só, ao chegar à tela pela parte de baixo, e depois fica parado. O que entra pela
+  // parte de cima (rolando para cima, ou depois de um salto na página) aparece pronto, sem animação.
+  // Os itens da abertura já saem do molde com a classe "anima", para não piscarem ao carregar.
+  const ANIMA = '.fato, .video, .passo, .plano, .faq details, .cofre li, .medalha, .minutos div, ' +
+    '.texto > .pill, .texto > h2, .texto > .lead, .texto .checks li, .aviso, .sec-head > *, .inclui li, ' +
+    '.faixa > div:first-child > *, .cofre > div > *, .cena, .pratos, ' +
+    '.final > .pill, .final > h2, .final > .lead, .final > .lista, .final > .note';
+
+  if (!$('.hero') || calmo || !temIO) {
+    // Outras páginas, movimento reduzido ou navegador antigo: tudo visível, sem animação.
+    $$('.anima, .anima-grifo').forEach(function (el) { el.classList.add('visto', 'ja'); });
+    return;
+  }
+
+  $$(ANIMA).forEach(function (el) { el.classList.add('anima'); });
+  $$('h1 mark, h2 mark').forEach(function (el) { el.classList.add('anima-grifo'); });
+
+  // Contagem dos números (132, 48, 26, 7 dias, 10 e 20 minutos) na primeira vez em que aparecem.
+  function contar(el) {
+    let alvo = el.querySelector('b');
+    let m = alvo && alvo.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    let final = alvo.textContent, fim = +m[1], resto = m[2], t0 = performance.now(), dur = 800;
+    (function passo(t) {
+      let k = Math.max(0, Math.min(1, (t - t0) / dur)), suave = 1 - Math.pow(1 - k, 3);
+      alvo.textContent = Math.round(fim * suave) + resto;
+      if (k < 1) requestAnimationFrame(passo); else alvo.textContent = final;
+    })(t0);
+  }
+
+  let faltam = $$('.anima, .anima-grifo');
+  let ultimoY = window.scrollY, subindo = false, marcado = false;
+  let ver;
+  function mostrar(el, semAnimar, ordem) {
+    let onde = faltam.indexOf(el);
+    if (onde < 0) return;
+    faltam.splice(onde, 1);
+    ver.unobserve(el);
+    if (semAnimar) el.classList.add('ja');
+    else {
+      el.style.setProperty('--i', ordem);
+      if (el.matches('.fato, .minutos div')) contar(el);
+    }
+    el.classList.add('visto');
+  }
+  ver = new IntersectionObserver(function (itens) {
+    let ordem = 0;
+    itens.forEach(function (i) {
+      if (!i.isIntersecting) return;
+      let porCima = subindo || i.boundingClientRect.top < 0;
+      mostrar(i.target, porCima, porCima ? 0 : Math.min(ordem++, 4));
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  faltam.forEach(function (el) { ver.observe(el); });
+
+  // Ao rolar: o que ficou para cima da tela sem ter sido visto, e tudo o que aparece enquanto a pessoa sobe,
+  // fica visível direto. Quando não falta mais nada, para de escutar a rolagem.
+  function varrer() {
+    marcado = false;
+    let alto = window.innerHeight;
+    faltam.slice().forEach(function (el) {
+      let r = el.getBoundingClientRect();
+      if (r.bottom < 0 || (subindo && r.top < alto)) mostrar(el, true, 0);
+    });
+    if (!faltam.length) window.removeEventListener('scroll', aoRolar);
+  }
+  function aoRolar() {
+    let y = window.scrollY;
+    if (y !== ultimoY) subindo = y < ultimoY;
+    ultimoY = y;
+    if (!marcado) { marcado = true; requestAnimationFrame(varrer); }
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  varrer();
 })();
