@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Excluir conta | Wellmint</title>
 <meta name="description" content="Como excluir a sua conta e os seus dados do Wellmint.">
+<link rel="canonical" href="https://wellmint.com.br/excluir-conta.html">
 <meta property="og:title" content="Excluir conta | Wellmint">
 <meta property="og:description" content="Como excluir a sua conta e os seus dados do Wellmint.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Wellmint">
 <meta property="og:url" content="https://wellmint.com.br/excluir-conta.html">
 <meta property="og:image" content="https://wellmint.com.br/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,12 +22,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
-  <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="mailto:contato@wellmint.com.br">Contato</a></nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false"><span class="sr">Menu</span><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a><a href="duvidas.html">Dúvidas</a>
+      <a class="btn sm" href="./#lista">Quero ser avisado</a>
+    </nav>
+  </div>
 </header>
-
+<div id="conteudo"><div class="wrap">
 <main class="narrow">
 <article>
   <span class="pill">Sua conta</span>
@@ -42,11 +51,58 @@
   <h2>Assinatura</h2>
   <p>Excluir a conta não cancela a assinatura. O cancelamento é feito nas configurações da App Store ou do Google Play.</p>
 </article>
-</main>
+</main></div></div>
 <footer>
-  <div><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a></div>
-  <div>© 2026 Wellmint. Cabe no seu dia.</div>
+  <div class="wrap">
+    <div class="cols">
+      <div class="sobre">
+        <img src="logo.svg" alt="Wellmint" width="131" height="25">
+        <p>Treino, receitas e bem-estar no seu ritmo. Cabe no seu dia.</p>
+        <a href="https://www.instagram.com/wellmintapp" rel="noopener">Instagram @wellmintapp</a>
+      </div>
+      <div>
+        <h4>O app</h4>
+        <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="duvidas.html">Dúvidas frequentes</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a><a href="excluir-conta.html">Excluir conta</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Cookies</a><button class="link" type="button" data-abre-cookies>Preferências de cookies</button>
+      </div>
+    </div>
+    <div class="fim">
+      <p>O Wellmint traz conteúdo geral de treino e alimentação e não substitui a orientação de profissionais de saúde.</p>
+      <p>© 2026 Wellmint</p>
+    </div>
+  </div>
 </footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <h2>Cookies: você escolhe</h2>
+  <p>Usamos cookies para contar as visitas e para medir os nossos anúncios. Eles só são ligados se você aceitar. Saiba mais em <a href="cookies.html">Cookies</a>.</p>
+  <div class="acoes">
+    <button class="btn" type="button" data-ck="aceitar">Aceitar</button>
+    <button class="btn alt" type="button" data-ck="recusar">Recusar</button>
+    <button class="btn txt" type="button" data-ck="escolher">Escolher</button>
+  </div>
 </div>
+<dialog class="pref" id="cookies-pref" aria-labelledby="pref-titulo">
+  <form method="dialog">
+    <h2 id="pref-titulo">Preferências de cookies</h2>
+    <p>Escolha o que o site pode ligar no seu navegador. Dá para mudar quando quiser.</p>
+    <div class="item"><div><b>Necessários</b><span>Guardam a sua escolha sobre os cookies.</span></div><em>Sempre ligados</em></div>
+    <div class="item"><label for="ck-audiencia"><b>Audiência</b><span>Contam as visitas e mostram quais páginas ajudam mais.</span></label><span class="chave"><input type="checkbox" id="ck-audiencia"><i></i></span></div>
+    <div class="item"><label for="ck-anuncios"><b>Anúncios</b><span>Mostram se os nossos anúncios no Meta, no TikTok e no Google funcionam.</span></label><span class="chave"><input type="checkbox" id="ck-anuncios"><i></i></span></div>
+    <div class="acoes">
+      <button class="btn" type="submit" data-ck="salvar">Salvar escolha</button>
+      <button class="btn alt" type="button" data-ck="aceitar">Aceitar todos</button>
+      <button class="btn alt" type="button" data-ck="recusar">Recusar todos</button>
+    </div>
+  </form>
+</dialog>
+<script src="site.js" defer></script>
 </body>
 </html>
