@@ -316,7 +316,7 @@
   // Cada item entra uma vez só, ao chegar à tela pela parte de baixo, e depois fica parado. O que entra pela
   // parte de cima (rolando para cima, ou depois de um salto na página) aparece pronto, sem animação.
   // Os itens da abertura já saem do molde com a classe "anima", para não piscarem ao carregar.
-  const ANIMA = '.fato, .video, .passo, .plano, .faq details, .cofre li, .medalha, .minutos div, ' +
+  const ANIMA = '.fato, .videos, .passo, .plano, .faq details, .cofre li, .medalha, .minutos div, ' +
     '.texto > .pill, .texto > h2, .texto > .lead, .texto .checks li, .aviso, .sec-head > *, .inclui li, ' +
     '.faixa > div:first-child > *, .cofre > div > *, .cena, .pratos, ' +
     '.final > .pill, .final > h2, .final > .lead, .final > .lista, .final > .note';
