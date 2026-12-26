@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-sem-medicao>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sair da lista de espera | Wellmint</title>
+<meta name="description" content="Sair da lista de espera do Wellmint.">
+<link rel="canonical" href="https://wellmint.com.br/sair-da-lista.html">
+<meta property="og:title" content="Sair da lista de espera | Wellmint">
+<meta property="og:description" content="Sair da lista de espera do Wellmint.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Wellmint">
+<meta property="og:url" content="https://wellmint.com.br/sair-da-lista.html">
+<meta property="og:image" content="https://wellmint.com.br/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F7F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="196x196">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>/* Liga as animações já na primeira pintura. Se o site.js não carregar em 3 s, mostra tudo sem animação. */(function(d){d.classList.add('js');setTimeout(function(){if(!window.__wm)d.classList.remove('js')},3000)})(document.documentElement)</script>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>
+  (function () {
+    var c = new URLSearchParams(location.search).get('c') || '';
+    window.__sair = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c) ? c : '';
+    if (location.search) history.replaceState(null, '', location.pathname);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="Wellmint" width="141" height="27"></a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false"><span class="sr">Menu</span><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a><a href="duvidas.html">Dúvidas</a>
+      <a class="btn sm" href="./#lista">Quero ser avisado</a>
+    </nav>
+  </div>
+</header>
+<div id="conteudo"><div class="wrap">
+<main class="narrow">
+<article id="sair-pergunta">
+  <span class="pill">Lista de espera</span>
+  <h1>Sair da lista de espera</h1>
+  <p class="upd">Ao sair, o seu e-mail é apagado da lista e você não recebe o aviso do lançamento.</p>
+  <p><button class="btn" type="button" id="sair-botao">Sair da lista</button></p>
+  <p class="lista-erro" id="sair-erro" role="alert" hidden></p>
+</article>
+<article id="sair-pronto" hidden>
+  <span class="pill">Lista de espera</span>
+  <h1>Pronto, você saiu da lista</h1>
+  <p class="upd">O seu e-mail foi apagado da lista de espera.</p>
+  <div class="box"><p>Mudou de ideia? É só deixar o e-mail de novo na <a href="./#lista">página inicial</a>.</p></div>
+</article>
+<article id="sair-sem-codigo" hidden>
+  <span class="pill">Lista de espera</span>
+  <h1>Este link está incompleto</h1>
+  <p class="upd">Abra de novo o link "Sair da lista" do e-mail de confirmação.</p>
+  <div class="box"><p>Se não der certo, escreva para <a href="mailto:contato@wellmint.com.br?subject=Sair%20da%20lista%20de%20espera">contato@wellmint.com.br</a> e nós apagamos o seu e-mail.</p></div>
+</article>
+</main></div></div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="sobre">
+        <img src="logo.svg" alt="Wellmint" width="131" height="25">
+        <p>Treino, receitas e bem-estar no seu ritmo. Cabe no seu dia.</p>
+        <a href="https://www.instagram.com/wellmintapp" rel="noopener">Instagram @wellmintapp</a>
+      </div>
+      <div>
+        <h4>O app</h4>
+        <a href="./#treino">Treino</a><a href="./#alimentacao">Alimentação</a><a href="./#evolucao">Evolução</a><a href="./#planos">Planos</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="duvidas.html">Dúvidas frequentes</a><a href="mailto:contato@wellmint.com.br">contato@wellmint.com.br</a><a href="excluir-conta.html">Excluir conta</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Cookies</a>
+      </div>
+    </div>
+    <div class="fim">
+      <p>O Wellmint traz conteúdo geral de treino e alimentação e não substitui a orientação de profissionais de saúde.</p>
+      <p>© 2026 Wellmint</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

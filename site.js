@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  let CFG = {"contato":"contato@wellmint.com.br","lista":{"url":"https://radxckyrkrhsfwoxshxw.supabase.co/rest/v1/rpc/entrar_na_lista_de_espera","chave":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhZHhja3lya3Joc2Z3b3hzaHh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODAwOTIsImV4cCI6MjExMjE1NjA5Mn0._SLiQYnIZ0l6XjPnC4H_qvqz6zQhEfPqB8k3b80Puws"},"posthog":{"token":"phc_qphvLgpFuJUwpUhVCBWzRDZHWLMnY8x8DBGR9df9HmAW","host":"https://eu.i.posthog.com"},"meta":"","tiktok":"","google":[],"googleConversaoLista":""};
+  let CFG = {"contato":"contato@wellmint.com.br","lista":{"url":"https://radxckyrkrhsfwoxshxw.supabase.co/rest/v1/rpc/entrar_na_lista_de_espera","confirma":"https://radxckyrkrhsfwoxshxw.supabase.co/functions/v1/lista-confirmacao","sair":"https://radxckyrkrhsfwoxshxw.supabase.co/rest/v1/rpc/sair_da_lista_de_espera","chave":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhZHhja3lya3Joc2Z3b3hzaHh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODAwOTIsImV4cCI6MjExMjE1NjA5Mn0._SLiQYnIZ0l6XjPnC4H_qvqz6zQhEfPqB8k3b80Puws"},"posthog":{"token":"phc_qphvLgpFuJUwpUhVCBWzRDZHWLMnY8x8DBGR9df9HmAW","host":"https://eu.i.posthog.com"},"meta":"","tiktok":"","google":[],"googleConversaoLista":""};
   let CHAVE = 'wm-cookies';
   let VERSAO = 1; // aumente se as categorias mudarem: o aviso volta a aparecer para todo mundo
   let doc = document;
@@ -230,13 +230,19 @@
             method: 'POST',
             headers: { 'content-type': 'application/json', apikey: CFG.lista.chave, authorization: 'Bearer ' + CFG.lista.chave },
             body: JSON.stringify({ p_email: email, p_plataforma: plataforma, p_origem: origem() }),
-          }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); })
+          }).then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            // pede o e-mail de confirmação; se este pedido falhar, a inscrição continua valendo
+            if (CFG.lista.confirma) {
+              fetch(CFG.lista.confirma, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', apikey: CFG.lista.chave, authorization: 'Bearer ' + CFG.lista.chave }, body: '{}' }).catch(function () {});
+            }
+          })
         : new Promise(function (ok) { setTimeout(ok, 500); }); // prévia: nada é enviado
       envio.then(function () {
         let ok = doc.createElement('p');
         ok.className = 'lista-ok'; ok.setAttribute('role', 'status');
         ok.textContent = CFG.lista && CFG.lista.url
-          ? 'Pronto! Você está na lista. Avisamos por e-mail no dia do lançamento.'
+          ? 'Pronto! Você está na lista. Mandamos uma confirmação para o seu e-mail e avisamos de novo no dia do lançamento.'
           : 'Pronto! (Prévia do site: nenhum e-mail foi guardado.)';
         form.replaceWith(ok);
         if (erro) erro.hidden = true;
@@ -249,6 +255,32 @@
     });
   });
   $$('[data-loja]').forEach(function (a) { a.addEventListener('click', function () { evento('clique_loja', { loja: a.getAttribute('data-loja') }); }); });
+
+  /* ---------- Sair da lista de espera (página sair-da-lista.html) ---------- */
+  // O código chega no link do e-mail de confirmação; a página já o tirou do endereço e guardou em window.__sair.
+  let botaoSair = $('#sair-botao');
+  if (botaoSair) {
+    let mostrar = function (id) {
+      ['sair-pergunta', 'sair-pronto', 'sair-sem-codigo'].forEach(function (x) { let el = $('#' + x); if (el) el.hidden = x !== id; });
+    };
+    let codigo = window.__sair || '';
+    if (!codigo) mostrar('sair-sem-codigo');
+    botaoSair.addEventListener('click', function () {
+      let erroSair = $('#sair-erro');
+      botaoSair.disabled = true;
+      let pedido = CFG.lista && CFG.lista.sair
+        ? fetch(CFG.lista.sair, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', apikey: CFG.lista.chave, authorization: 'Bearer ' + CFG.lista.chave },
+            body: JSON.stringify({ p_codigo: codigo }),
+          }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); })
+        : new Promise(function (ok) { setTimeout(ok, 500); }); // prévia: nada é enviado
+      pedido.then(function () { mostrar('sair-pronto'); }).catch(function () {
+        botaoSair.disabled = false;
+        if (erroSair) { erroSair.textContent = 'Não deu certo agora. Tente de novo em instantes ou escreva para ' + CFG.contato + '.'; erroSair.hidden = false; }
+      });
+    });
+  }
 
   /* ---------- Menu, cabeçalho, vídeos e entrada suave ---------- */
   let topo = $('.top'), menu = $('#menu'), botaoMenu = $('.menu-btn');
