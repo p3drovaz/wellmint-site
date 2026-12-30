@@ -330,7 +330,7 @@
   $$(ANIMA).forEach(function (el) { el.classList.add('anima'); });
   $$('h1 mark, h2 mark').forEach(function (el) { el.classList.add('anima-grifo'); });
 
-  // Contagem dos números (132, 48, 26, 7 dias, 10 e 20 minutos) na primeira vez em que aparecem.
+  // Contagem dos números (132, 100, 26, 7 dias, 10 e 20 minutos) na primeira vez em que aparecem.
   function contar(el) {
     let alvo = el.querySelector('b');
     let m = alvo && alvo.textContent.match(/^(\d+)(.*)$/);
