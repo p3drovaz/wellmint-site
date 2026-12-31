@@ -1,0 +1,32 @@
+# O app baixa os vídeos dos exercícios da pasta app-videos/ deste site. Se um arquivo sumir daqui, o vídeo some do
+# app de quem ainda não o tinha baixado. Esta conferência barra o PR que apagar (ou renomear) algum vídeo.
+# Para apagar de propósito uma versão antiga que nenhum app usa mais, junte o PR mesmo com esta conferência vermelha.
+name: Vídeos do app preservados
+
+on:
+  pull_request:
+    paths:
+      - 'app-videos/**'
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Nenhum vídeo apagado
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          apagados="$(git diff --name-only --diff-filter=DR "$BASE"...HEAD -- app-videos/)"
+          if [ -n "$apagados" ]; then
+            echo "::error::Este PR apaga vídeos que o app baixa de wellmint.com.br/app-videos. Veja o README."
+            echo "$apagados"
+            exit 1
+          fi
+          echo "Nenhum vídeo apagado."
