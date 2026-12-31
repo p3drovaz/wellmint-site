@@ -242,7 +242,7 @@
         let ok = doc.createElement('p');
         ok.className = 'lista-ok'; ok.setAttribute('role', 'status');
         ok.textContent = CFG.lista && CFG.lista.url
-          ? 'Pronto! Você está na lista. Mandamos uma confirmação para o seu e-mail e avisamos de novo no dia do lançamento.'
+          ? 'Pronto! Seu benefício está guardado: 14 dias grátis e R$ 60 a menos no primeiro ano. Mandamos uma confirmação para o seu e-mail, e o código chega no dia do lançamento.'
           : 'Pronto! (Prévia do site: nenhum e-mail foi guardado.)';
         form.replaceWith(ok);
         if (erro) erro.hidden = true;
