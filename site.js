@@ -195,6 +195,29 @@
     $('[data-ck=recusar]', aviso).addEventListener('click', function () { decidir(false, false); });
     $('[data-ck=escolher]', aviso).addEventListener('click', abrirPref);
   }
+  // O aviso nunca fica em cima do campo de e-mail nem do botão da lista de espera: quando a rolagem os leva para baixo
+  // dele, ele sai da frente e volta assim que há espaço. Enquanto isso nada é medido, porque ainda não houve escolha.
+  if (aviso && !SEM && !escolha) {
+    let alvos = $$('form.lista input[type=email], form.lista button[type=submit]');
+    let marcado = false;
+    let darLugar = function () {
+      marcado = false;
+      if (aviso.hidden) return;
+      let a = aviso.getBoundingClientRect(), folga = 8;
+      aviso.classList.toggle('cede', alvos.some(function (el) {
+        let r = el.getBoundingClientRect();
+        return r.width > 0 && r.left < a.right + folga && r.right > a.left - folga && r.top < a.bottom + folga && r.bottom > a.top - folga;
+      }));
+    };
+    let pedir = function () { if (!marcado) { marcado = true; requestAnimationFrame(darLugar); } };
+    if (alvos.length) {
+      darLugar();
+      window.addEventListener('scroll', pedir, { passive: true });
+      window.addEventListener('resize', pedir);
+      window.addEventListener('load', pedir);
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(pedir);
+    }
+  }
   if (pref) {
     $('[data-ck=salvar]', pref).addEventListener('click', function (e) {
       e.preventDefault(); fecharPref(); decidir($('#ck-audiencia').checked, $('#ck-anuncios').checked);
