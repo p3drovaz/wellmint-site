@@ -263,6 +263,8 @@ article ol{padding-left:22px}
 
 /* Aviso e preferências de cookies: no canto direito, longe do campo de e-mail do cartão da lista de espera */
 .cookies{position:fixed;right:16px;bottom:16px;z-index:50;width:min(400px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:22px 24px}
+.cookies{transition:opacity .2s,visibility .2s}
+.cookies.cede{opacity:0;visibility:hidden}
 .cookies h2{font-size:19px;letter-spacing:-.02em;margin:0 0 6px}
 .cookies p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--ink2)}
 .cookies p a{color:var(--deep);font-weight:600}
